@@ -3,14 +3,66 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#10141a" />
     <title>Elpriser i Danmark</title>
-    <meta
-      name="description"
-      content="Se aktuelle day-ahead elpriser for Danmark i prisområderne DK1 og DK2."
-    />
+    <meta name="description" content="Se timepriser på el i Vest- og Østdanmark i dag og i morgen inklusive moms." />
     <script type="module" src="/src/main.js"></script>
   </head>
   <body>
-    <div id="app"></div>
+    <main>
+      <header>
+        <div class="brand">
+          <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+            <rect width="34" height="34" rx="10" fill="currentColor"/>
+            <path d="M19.1 5.5 8.6 18.7h7.1l-1.3 9.8 11-14h-7.5z" fill="#121919"/>
+          </svg>
+          <h1>Elpriser</h1>
+          <p id="date"></p>
+        </div>
+        <div class="controls">
+          <div class="picker" role="group" aria-label="Prisområde">
+            <button data-area="DK1" aria-pressed="true">Vest</button>
+            <button data-area="DK2" aria-pressed="false">Øst</button>
+          </div>
+          <button id="refresh" title="Opdater priser" aria-label="Opdater priser">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 11a8 8 0 1 0-2 6.4M20 4v7h-7"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+      <section class="summary" aria-label="Priser inklusive moms">
+        <article>
+          <h2>Snit i dag</h2>
+          <p class="value"><strong id="average-price">—</strong> kr/kWh</p>
+          <p>Inkl. moms</p>
+        </article>
+        <article class="now">
+          <h2>Pris nu</h2>
+          <p class="value"><strong id="current-price">—</strong> kr/kWh</p>
+          <p id="current-window">—</p>
+        </article>
+        <article>
+          <h2>Næste time</h2>
+          <p class="value"><strong id="next-price">—</strong> kr/kWh</p>
+          <p id="next-window">—</p>
+        </article>
+      </section>
+      <section class="overview">
+        <div class="chart-heading">
+          <div>
+            <h2>Timepriser</h2>
+            <p id="range"></p>
+          </div>
+          <p id="extremes"></p>
+        </div>
+        <div id="chart"></div>
+      </section>
+      <footer>
+        <span>Energi Data Service · kr/kWh inkl. moms</span>
+        <span id="status" role="status"></span>
+      </footer>
+    </main>
   </body>
 </html>
