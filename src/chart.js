@@ -83,11 +83,14 @@ export function renderChart(chart, { points, current, dayLength }, formatPrice) 
   const currentMarker = chart.querySelector('#marker');
   const selection = chart.querySelector('#selection');
   currentMarker.innerHTML = marker(current, true);
+  let resetTimer;
   function reset() {
+    clearTimeout(resetTimer);
     currentMarker.style.opacity = 1;
     selection.replaceChildren();
   }
   function inspect(event) {
+    clearTimeout(resetTimer);
     const px = event.clientX - chart.getBoundingClientRect().left;
     const index = Math.max(0, Math.min(points.length - 1, Math.round((px - left) / step)));
     if (index === current) return reset();
@@ -96,6 +99,12 @@ export function renderChart(chart, { points, current, dayLength }, formatPrice) 
   }
   chart.onpointerdown = inspect;
   chart.onpointermove = inspect;
-  chart.onpointerleave = reset;
+  chart.onpointerleave = event => {
+    if (event.pointerType === 'touch') {
+      resetTimer = setTimeout(reset, 4000);
+    } else {
+      reset();
+    }
+  };
   chart.onpointercancel = reset;
 }
